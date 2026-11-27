@@ -4,6 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Las instalaciones antiguas de RadioLibre (PWA) abren esta raíz como app.
+    // Este portafolio nunca se abre en modo app (display: browser), así que
+    // si la página se abre así, se lleva al usuario a RadioLibre.
+    (function () {
+      var standalone = ['standalone', 'fullscreen', 'minimal-ui'].some(function (mode) {
+        return window.matchMedia && window.matchMedia('(display-mode: ' + mode + ')').matches;
+      }) || window.navigator.standalone === true;
+      if (standalone) window.location.replace('/radioWebApp/');
+    })();
+  </script>
   <title>Samuel Castillo | Desarrollador Full Stack en Guatemala</title>
   <meta name="description"
     content="Samuel Castillo, desarrollador Full Stack en Guatemala. React, React Native, Node.js, NestJS y .NET. Experiencia en Walmart Centroamérica e integraciones SAP.">
